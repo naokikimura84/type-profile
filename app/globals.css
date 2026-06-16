@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+:root {
+  --tp-background: #fffaf6;
+  --tp-foreground: #3a2823;
+  --tp-accent: #c49a5a;
+  --tp-sub: #9b6a4f;
+  --tp-border: #eadfd2;
+  --tp-surface: #fffefd;
+  --tp-muted: #6f5a52;
+  --tp-ink: #263832;
+  --tp-sage: #6d8178;
+  --tp-rose: #b7746f;
+  --tp-paper: #f7efe7;
+  --tp-grid-line: rgb(234 223 210 / 0.24);
+  --tp-selection: rgb(196 154 90 / 0.28);
+  --tp-page-x: clamp(1rem, 4vw, 2rem);
+  --tp-radius-card: 0.5rem;
+  --tp-shadow-card: 0 18px 52px rgb(58 40 35 / 0.1);
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --tp-background: #17120f;
+  --tp-foreground: #f7efe7;
+  --tp-accent: #d8b36f;
+  --tp-sub: #d19a78;
+  --tp-border: #463932;
+  --tp-surface: #241c18;
+  --tp-muted: #c8b8aa;
+  --tp-ink: #0e1714;
+  --tp-sage: #9caf9f;
+  --tp-rose: #d49a92;
+  --tp-paper: #1f1814;
+  --tp-grid-line: rgb(234 223 210 / 0.08);
+  --tp-selection: rgb(216 179 111 / 0.26);
+  --tp-shadow-card: 0 20px 58px rgb(0 0 0 / 0.28);
+  color-scheme: dark;
+}
+
+@theme {
+  --color-background: var(--tp-background);
+  --color-foreground: var(--tp-foreground);
+  --color-accent: var(--tp-accent);
+  --color-sub: var(--tp-sub);
+  --color-border: var(--tp-border);
+  --color-surface: var(--tp-surface);
+  --color-muted: var(--tp-muted);
+  --color-ink: var(--tp-ink);
+  --color-sage: var(--tp-sage);
+  --color-rose: var(--tp-rose);
+  --color-paper: var(--tp-paper);
+  --font-sans: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", "YuGothic", "Meiryo", sans-serif;
+  --spacing-page: var(--tp-page-x);
+  --radius-card: var(--tp-radius-card);
+  --shadow-card: var(--tp-shadow-card);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--tp-background);
+  color: var(--tp-foreground);
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background:
+    linear-gradient(180deg, var(--tp-background), var(--tp-paper)),
+    repeating-linear-gradient(
+      90deg,
+      var(--tp-grid-line) 0,
+      var(--tp-grid-line) 1px,
+      transparent 1px,
+      transparent 64px
+    );
+  color: var(--tp-foreground);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+::selection {
+  background: var(--tp-selection);
+}
+
+.focus-ring {
+  outline: 2px solid transparent;
+  outline-offset: 3px;
+}
+
+.focus-ring:focus-visible {
+  outline-color: var(--tp-accent);
+}
+
+.tap-highlight {
+  -webkit-tap-highlight-color: transparent;
+}
